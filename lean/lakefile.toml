@@ -1,0 +1,6 @@
+name = "hodge_monotonicity"
+version = "0.1.0"
+defaultTargets = ["HodgeMonotonicity"]
+
+[[lean_lib]]
+name = "HodgeMonotonicity"
