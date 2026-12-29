@@ -1,6 +1,13 @@
 # Monotonicity of Extremal Combinatorial Hodge Up-Laplacian Eigenvalues
 
-This repository contains the manuscript (`paper.tex` / `paper.pdf`) and standalone zero-dependency **Lean 4.16.0** formalization (`lean/`) proving four structural theorems advancing the **Chen–O–Wang Conjecture** (`arXiv:2606.19742`, 2026) that the maximum up-Laplacian eigenvalues $\mu_k(K) = \lambda_{\max}(L_k^{\mathrm{up}}(K))$ of a finite simplicial complex $K$ are non-increasing in dimension ($\mu_0(K) \ge \mu_1(K) \ge \mu_2(K) \ge \cdots$).
+This repository contains the manuscript (`paper.tex` / `paper.pdf`) and a **26-theorem standalone zero-dependency Lean 4.16.0 formalization** (`lean/`) establishing exact structural spectral identities, universal sharp combinatorial upper bounds, and elementary surface/cograph proofs for the combinatorial Hodge up-Laplacian extremal eigenvalues $\mu_k(K) = \lambda_{\max}(L_k^{\mathrm{up}}(K)) = \sigma_{\max}(\partial_{k+1})^2$ studied by Chen, O, and Wang (`arXiv:2606.19742`, 2026).
+
+## Relation to Independent Work
+
+An independent full resolution of Chen–O–Wang's Conjecture 1.1 ($\sigma_{\max}(\partial_{k+1}) \le \sigma_{\max}(\partial_k)$ for all finite simplicial complexes) in Lean 4 has appeared in **`lefttosolve2/open-math-agents`** (`proofs/arxiv-2606.19742.lean`, 2026) via `localization_bound`. Our paper provides complementary, non-overlapping structural contributions:
+- **Exact Hodge–Künneth Up-Laplacian Multiset Spectrum Formula** for arbitrary simplicial joins $K_1 * K_2$ incorporating arbitrary reduced Betti numbers $\tilde{\beta}_r$ (Theorem 3.2), plus the explicit join-closure theorem and exact cograph/cross-polytope formulas;
+- **Universal $k$-Dimensional Simplex Up-Degree Sum Bound** $\mu_k(K) \le \max_{\tau \in F_{k+1}} \sum_{\sigma \subset \tau} \deg^{\mathrm{up}}(\sigma)$ (Theorem 4.1), generalizing Anderson–Morley to all dimensions and sharp on triangle books, Steiner triple systems, and linear $3$-uniform hypergraphs;
+- **Elementary surface proofs and exact algebraic surface certificates** ($\mathbb{R}P^2$ minimal polynomial $(M_2-3I)^3 = 5(M_2-3I)$, $7$-vertex Möbius torus quartic) together with a **26-theorem zero-dependency Lean 4.16.0 library**.
 
 ## Main Results
 

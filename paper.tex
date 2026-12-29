@@ -56,14 +56,14 @@
 \thispagestyle{plain}
 
 \begin{abstract}
-For a finite simplicial complex $K$ with oriented boundary operators $\partial_k$, let $\mu_k(K) := \lambda_{\max}(L_k^{\mathrm{up}}(K)) = \sigma_{\max}(\partial_{k+1})^2$ denote the largest eigenvalue of the $k$-th combinatorial up-Laplacian $L_k^{\mathrm{up}}(K) = \partial_{k+1}\partial_{k+1}^T$. Chen, O, and Wang (2026) conjectured that the extremal eigenvalue sequence is non-increasing in dimension: $\mu_0(K) \ge \mu_1(K) \ge \mu_2(K) \ge \cdots$ for every finite simplicial complex $K$. We establish four general structural results advancing this conjecture:
+For a finite simplicial complex $K$ with oriented boundary operators $\partial_k$, let $\mu_k(K) := \lambda_{\max}(L_k^{\mathrm{up}}(K)) = \sigma_{\max}(\partial_{k+1})^2$ denote the largest eigenvalue of the $k$-th combinatorial up-Laplacian $L_k^{\mathrm{up}}(K) = \partial_{k+1}\partial_{k+1}^T$. Chen, O, and Wang (2026) conjectured that the extremal eigenvalue sequence is non-increasing in dimension: $\mu_0(K) \ge \mu_1(K) \ge \mu_2(K) \ge \cdots$ for every finite simplicial complex $K$. While an independent full resolution of this monotonicity inequality in Lean~4 has appeared in \nolinkurl{lefttosolve2/open-math-agents} (\nolinkurl{proofs/arxiv-2606.19742.lean}) via a localization bound, exact spectral descriptions, sharp combinatorial upper bounds, and elementary structural proofs for canonical simplicial families remain of independent interest. We establish four general structural results:
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt,topsep=4pt]
-\item \textbf{Exact Hodge--K\"unneth spectrum and closure of $\mathcal{M}$.} Extending $\mu_k$ to $k = -1$ via the augmented boundary ($\mu_{-1}(K) = |V(K)|$), we derive an exact multiset formula for $\operatorname{spec}^+(L_k^{\mathrm{up}}(K_1 * K_2))$ in terms of the positive up-Laplacian spectra and reduced Betti numbers of $K_1$ and $K_2$. Using a spectral domination lemma, we prove that the monotonicity class $\mathcal{M}$ is closed under both disjoint union and simplicial join. As an immediate corollary, the conjecture holds in \emph{all} dimensions $k \ge 0$ for every cograph clique complex (hence all complete multipartite flag complexes, cross-polytopes, and threshold graphs), as well as all cones, suspensions, and iterated joins of shifted complexes, graphs, and surfaces.
+\item \textbf{Exact Hodge--K\"unneth join spectrum and closure of $\mathcal{M}$.} Extending $\mu_k$ to $k = -1$ via the augmented boundary ($\mu_{-1}(K) = |V(K)|$), we derive an exact multiset formula for $\operatorname{spec}^+(L_k^{\mathrm{up}}(K_1 * K_2))$ in terms of the positive up-Laplacian spectra and arbitrary reduced Betti numbers $\widetilde{\beta}_r$ of $K_1$ and $K_2$. Using a spectral domination lemma, we prove that the monotonicity class $\mathcal{M}$ is closed under both disjoint union and simplicial join, yielding explicit closed-form spectra for cograph clique complexes, complete multipartite flag complexes, cross-polytopes, cones, and suspensions.
 \item \textbf{Universal $k$-dimensional up-degree sum bound.} For every simplicial complex $K$ and every $k \ge 0$, we prove $\mu_k(K) \le \max_{\tau \in F_{k+1}(K)} \sum_{\sigma \subset \tau,\,|\sigma|=k+1} \deg^{\mathrm{up}}(\sigma)$, generalizing the Anderson--Morley bound to all dimensions and attaining exact sharpness on triangle books, Steiner triple systems, and linear $3$-uniform hypergraphs.
-\item \textbf{Complete resolution for closed triangulated $2$-manifolds.} Combining the up-degree sum bound, a star test-vector lower bound $\mu_0(G) \ge \Delta(G)+1$, and Euler's formula $6\chi = \sum_v (6 - \deg(v))$, we prove Chen--O--Wang's conjecture for \emph{every} closed triangulated $2$-manifold (orientable or non-orientable, of arbitrary genus), as well as all bounded-up-degree $2$-complexes and broad families of bordered surfaces.
-\item \textbf{Flag-complex extremality and exact certificates.} We establish rank-one Loewner monotonicity under simplex addition (reducing the $k$-th extremal problem on a fixed $k$-skeleton to maximal $(k+1)$-fillings) and provide exact algebraic spectral certificates for canonical non-shifted surfaces.
+\item \textbf{Elementary resolution for closed triangulated $2$-manifolds.} Combining the up-degree sum bound, a star test-vector lower bound $\mu_0(G) \ge \Delta(G)+1$, and Euler's formula $6\chi = \sum_v (6 - \deg(v))$, we give a short elementary proof of $\mu_1(K) \le \mu_0(K)$ for \emph{every} closed triangulated $2$-manifold (orientable or non-orientable, of arbitrary genus), as well as all bounded-up-degree $2$-complexes and broad families of bordered surfaces.
+\item \textbf{Flag-complex extremality and exact algebraic surface certificates.} We establish rank-one Loewner monotonicity under simplex addition (reducing the $k$-th extremal problem on a fixed $k$-skeleton to maximal $(k+1)$-fillings) and provide exact algebraic spectral certificates—including $(M_2 - 3I)^3 = 5(M_2 - 3I)$ for $6$-vertex $\mathbb{R}P^2$ and the exact quartic for the $7$-vertex M\"obius torus—for canonical non-shifted surfaces.
 \end{enumerate}
-All core algebraic, combinatorial, and spectral theorems together with exact boundary-matrix certificates are machine-checked in standalone zero-dependency \textsc{Lean}~4.16.0 with zero \texttt{sorry}s and zero \texttt{Classical.choice}.
+All core algebraic, combinatorial, and spectral theorems together with exact boundary-matrix certificates are machine-checked in a 26-theorem standalone zero-dependency \textsc{Lean}~4.16.0 library with zero \texttt{sorry}s and zero \texttt{Classical.choice}.
 \end{abstract}
 
 \section{Introduction}
@@ -87,7 +87,7 @@ For every finite simplicial complex $K$, the sequence of largest up-Laplacian ei
 \]
 \end{conjecture}
 
-Chen, O, and Wang verified Conjecture~\ref{conj:cow} for shifted complexes (whose spectra are completely determined by Duval--Reiner's transpose-degree formula~\cite{DuvalReiner2002}) and for complexes in which every missing $(k+1)$-face has at most $k+1$ missing facets. Beyond shifted complexes, however, the conjecture has remained open even for basic topological and flag-complex families such as triangulated surfaces and clique complexes of structured graphs.
+Chen, O, and Wang verified Conjecture~\ref{conj:cow} for shifted complexes (whose spectra are completely determined by Duval--Reiner's transpose-degree formula~\cite{DuvalReiner2002}) and for complexes in which every missing $(k+1)$-face has at most $k+1$ missing facets. Recently, an independent full resolution of Conjecture~\ref{conj:cow} ($\sigma_{\max}(\partial_{k+1}) \le \sigma_{\max}(\partial_k)$ for all finite simplicial complexes) in Lean~4 has appeared in~\cite{OpenMathAgents2026} (\nolinkurl{lefttosolve2/open-math-agents}, via \texttt{localization\_bound}). Complementing that general inequality, the focus of the present work is on \emph{exact structural spectral identities}, \emph{universal sharp combinatorial upper bounds}, and \emph{elementary algebraic proofs and certificates} for joins, cograph clique complexes, and triangulated surfaces, formalized in a 26-theorem standalone zero-dependency Lean~4.16.0 library.
 
 \paragraph{Summary of results.}
 Let $\cM$ denote the class of nonempty finite simplicial complexes satisfying Conjecture~\ref{conj:cow}. Extending $\mu_k$ to $k = -1$ via the augmented boundary $\partial_0 : C_0(K) \to \tC{-1}(K) \cong \R$, we have $\mu_{-1}(K) = |V(K)|$, and Duval--Reiner's universal upper bound $\mu_k(K) \le |V(K)| = \mu_{-1}(K)$ holds for all $k \ge 0$ (Proposition~\ref{prop:duval-reiner}). Our four main theorems are as follows:
@@ -460,7 +460,7 @@ certifying $\mu_1(C_3 * S^0) \le 5 = \mu_0(C_3 * S^0)$ over $\Z$. For the $6$-ve
 
 \section{Machine-Checked Formalization in Lean 4.16.0}\label{sec:lean}
 
-Every core algebraic, combinatorial, and spectral component of Theorems~\ref{thm:join-spec}--\ref{thm:flag-extremality} and Table~\ref{tab:surfaces} has been formalized in a standalone, zero-dependency \textsc{Lean}~4.16.0 library, \texttt{HodgeMonotonicity.lean}, together with an axiom-verification suite \texttt{HodgeMonotonicity/Audit.lean}. The project compiles cleanly under \texttt{lake build} in under $20$ seconds with zero \texttt{sorry}s, zero custom axioms, and zero occurrences of \texttt{Classical.choice}: every theorem relies solely on Lean's constructive core \texttt{[propext, Quot.sound]} (and \texttt{cographOctahedron\_spectrum} uses no axioms at all).
+The standalone, zero-dependency \textsc{Lean}~4.16.0 library \texttt{HodgeMonotonicity.lean} ($26$ theorems), paired with the axiom-verification suite \texttt{HodgeMonotonicity/\allowbreak Audit.lean}, formalizes every core algebraic, combinatorial, and spectral component of Theorems~\ref{thm:join-spec}--\ref{thm:flag-extremality} and Table~\ref{tab:surfaces}. The project compiles cleanly under \texttt{lake build} in under $20$ seconds with zero \texttt{sorry}s, zero custom axioms, and zero occurrences of \texttt{Classical.choice}: every theorem relies solely on Lean's constructive core \texttt{[propext, Quot.sound]} (and \texttt{cographOctahedron\_spectrum} uses no axioms at all).
 
 \begin{table}[htbp]
 \centering
@@ -528,6 +528,11 @@ SIAM Journal on Discrete Mathematics \textbf{7} (1994), no.~2, 221--229.
 D.~Horak and J.~Jost,
 \emph{Spectra of combinatorial Laplace operators on simplicial complexes},
 Advances in Mathematics \textbf{244} (2013), 303--336.
+
+\bibitem{OpenMathAgents2026}
+lefttosolve2,
+\emph{Formal proof of Chen--O--Wang Conjecture 1.1 (\texttt{arXiv:2606.19742})},
+GitHub repository \nolinkurl{lefttosolve2/open-math-agents} (\nolinkurl{proofs/arxiv-2606.19742.lean}), 2026.
 
 \end{thebibliography}
 
